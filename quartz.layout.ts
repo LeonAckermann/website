@@ -11,7 +11,8 @@ export const sharedPageComponents: SharedLayout = {
       GitHub: "https://github.com/leonackermann",
       LinkedIn: "https://www.linkedin.com/in/leonackermann/",
       "Google Scholar": "https://scholar.google.com/citations?user=0Y1Koq8AAAAJ",
-      Email: "mailto:leonmax.ackermann@gmail.com",
+      // link to the contact page instead of a mailto: link, so the address isn't in the page source
+      Contact: "/Contact-Me",
     },
   }),
 }
