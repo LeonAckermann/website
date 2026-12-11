@@ -1,18 +1,9 @@
-# Quartz v4
+# leonackermann.com
 
-> “[One] who works with the door open gets all kinds of interruptions, but [they] also occasionally gets clues as to what the world is and what might be important.” — Richard Hamming
+Source of my personal website, built with [Quartz v4](https://quartz.jzhao.xyz/).
 
-Quartz is a set of tools that helps you publish your [digital garden](https://jzhao.xyz/posts/networked-thought) and notes as a website for free.
-Quartz v4 features a from-the-ground rewrite focusing on end-user extensibility and ease-of-use.
-
-🔗 Read the documentation and get started: https://quartz.jzhao.xyz/
-
-[Join the Discord Community](https://discord.gg/cRFFHYye7t)
-
-## Sponsors
-
-<p align="center">
-  <a href="https://github.com/sponsors/jackyzha0">
-    <img src="https://cdn.jsdelivr.net/gh/jackyzha0/jackyzha0/sponsorkit/sponsors.svg" />
-  </a>
-</p>
+- Pages live in `content/` as Markdown. Set `draft: true` in a page's frontmatter to keep it off the site.
+- Give blog posts a `date:` in their frontmatter; it is the date shown on the page and in "Recent writing".
+- Site settings are in `quartz.config.ts`, the page layout in `quartz.layout.ts`.
+- Preview locally with `npx quartz build --serve` (Node 22+).
+- Every push to `v4` deploys to GitHub Pages via `.github/workflows/deploy.yaml`.

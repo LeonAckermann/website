@@ -1,13 +1,13 @@
 ---
 title: Exchange Traded Funds (ETFs)
-draft: false
+draft: true
 tags:
   - finance
 ---
 Entering work life is an exciting new step in life and more importantly for many, the first time to earn more money than one would need.
 Of course this depends on the country where one works and the job one has, however this aspect is a topic for a different post.
 
-With this new income, one could spend it all, sure. However, that is probably the least respondible thing one might do.
+With this new income, one could spend it all, sure. However, that is probably the least responsible thing one might do.
 It is generally known that the state funded retirement will not suffice to maintain the living standard one enjoyed during the working years.
 Therefore, it is essential to save money to close that retirement gap.
 But how? Should one buy shares of companies, save for a flat or go into crypto?

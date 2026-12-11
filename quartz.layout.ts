@@ -10,6 +10,7 @@ export const sharedPageComponents: SharedLayout = {
     links: {
       GitHub: "https://github.com/leonackermann",
       LinkedIn: "https://www.linkedin.com/in/leonackermann/",
+      "Google Scholar": "https://scholar.google.com/citations?user=0Y1Koq8AAAAJ",
       Email: "mailto:leonmax.ackermann@gmail.com",
     },
   }),
@@ -23,7 +24,11 @@ export const defaultContentPageLayout: PageLayout = {
       condition: (page) => page.fileData.slug !== "index",
     }),
     Component.ArticleTitle(),
-    Component.ContentMeta(),
+    // date and reading time only make sense on posts, not on top-level pages like Home or CV
+    Component.ConditionalRender({
+      component: Component.ContentMeta(),
+      condition: (page) => page.fileData.slug?.includes("/") ?? false,
+    }),
     Component.TagList(),
   ],
   left: [
@@ -42,10 +47,14 @@ export const defaultContentPageLayout: PageLayout = {
     Component.Explorer(),
   ],
   right: [
-    Component.Graph(),
     Component.DesktopOnly(Component.TableOfContents()),
     Component.Backlinks(),
-    Component.RecentNotes({ title: "Recent writing", limit: 5, showTags: false, showDate: false }),
+    Component.RecentNotes({
+      title: "Recent writing",
+      limit: 5,
+      showTags: false,
+      filter: (f) => f.slug?.startsWith("Research-Blog/") ?? false,
+    }),
   ],
 }
 

@@ -1,6 +1,6 @@
 ---
 title: Colombia 2025
-draft: false
+draft: true
 tags:
   - travel
 ---
