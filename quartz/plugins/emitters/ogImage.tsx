@@ -73,9 +73,8 @@ async function processOgImage(
 ) {
   const cfg = ctx.cfg.configuration
   const slug = fileData.slug!
-  const titleSuffix = cfg.pageTitleSuffix ?? ""
-  const title =
-    (fileData.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title) + titleSuffix
+  // no pageTitleSuffix here: the image already shows the site's domain above the title
+  const title = fileData.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title
   const description =
     fileData.frontmatter?.socialDescription ??
     fileData.frontmatter?.description ??
