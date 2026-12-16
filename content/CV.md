@@ -20,6 +20,7 @@ tags:
 
 ## Software
 
+- **[Life Atlas](https://leonackermann.github.io/life-atlas/):** Open-source app that turns your photos into a map of your life ([demo](https://leonackermann.github.io/life-atlas/demo/?tour=auto), [code](https://github.com/LeonAckermann/life-atlas))
 - **[topics](https://r-topics.org/):** R package for visualizing text in topic models, 48k+ downloads
 
 ## Experience
