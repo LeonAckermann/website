@@ -28,11 +28,11 @@ First line: authors and venue. Second paragraph: the links, shown as buttons.
 > [!workshop] On the Transferability of Parameter-Efficient Continual Learning for Vision Transformers
 > **Ackermann, L.**, & Nguyen, V.-L. · *NeurIPS 2024 Workshop on Fine-Tuning in Modern Machine Learning: Principles and Scalability*
 >
-> [Paper](https://openreview.net/pdf?id=s8tjQ3dWFP)
+> [Paper](https://openreview.net/pdf?id=s8tjQ3dWFP) [BibTeX](bibtex/ackermann2024transferability.bib)
 
 ## 2023
 
 > [!workshop] On the Relationship between Skill Neurons and Robustness in Prompt Tuning
 > **Ackermann, L.**, & Ohmer, X. I. · *NeurIPS 2023 Workshop on Robustness of Few-shot and Zero-shot Learning in Large Foundation Models (RO-FoMo)* · travel grant
 >
-> [Paper](https://openreview.net/pdf?id=aKSiwNGqx1) [Code](https://github.com/LeonAckermann/robust-neurons)
+> [Paper](https://openreview.net/pdf?id=aKSiwNGqx1) [Code](https://github.com/LeonAckermann/robust-neurons) [BibTeX](bibtex/ackermann2023relationship.bib)
