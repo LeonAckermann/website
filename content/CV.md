@@ -6,7 +6,7 @@ tags:
 
 ## Education
 
-- **2026 – Ongoing:** PhD at Human-Centered Transformative AI Lab (HTAIL) at [Hasso Plattner Institute](https://hpi.de)
+- **2026 – Ongoing:** PhD at [Human-Centered Transformative AI Lab (HTAIL)](https://hpi.de/en/kaissis/) at [Hasso Plattner Institute](https://hpi.de)
 - **2024 – 2026:** Triple Master's degree
     - Computer Science & Applied Mathematics, [Sorbonne Université](https://www.sorbonne-universite.fr)
     - Computational Science, [Università della Svizzera italiana (USI)](https://www.usi.ch)
