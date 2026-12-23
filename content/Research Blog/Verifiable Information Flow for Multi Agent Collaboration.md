@@ -65,7 +65,7 @@ To determine if enough information through message exchange arrived at an indivi
 **Step 2: Tracing the information flow.** The formally verified information-flow checker Plumb turns each discussion into a graph. Plumb then computes exactly which hidden facts can reach each voter during the discussion given the labels computed in Step 1. 
 
 
-**Step 3: compare with what is enough.** The sufficiency table (<a href="#21-data" data-no-popover="true">Section 2.1</a>) records which sets of hidden facts are enough to answer. A set counts as enough when a single Muse Ember 1.1 agent, given the shared facts and that set, votes correctly in at least 80% of its votes. Comparing the facts that reach a voter with this table gives one of four verdicts:
+**Step 3: Compare with ``enough set''.** The sufficiency table (<a href="#21-data" data-no-popover="true">Section 2.1</a>) records which sets of hidden facts are enough to answer. A set counts as enough when a single Muse Ember 1.1 agent, given the shared facts and that set, votes correctly in at least 80% of its votes. Comparing the facts that reach a voter with this table gives one of four verdicts:
 
 - **SOUND**: The facts that reached the voter are enough. 
 - **BLOCKED**: The facts are not enough. 
