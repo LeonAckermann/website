@@ -95,6 +95,12 @@ function createFileNode(currentSlug: FullSlug, node: FileTrieNode): HTMLLIElemen
   return li
 }
 
+// a folder whose pages are all filtered out is shown as a plain link to its folder page,
+// without a dropdown
+function showsAsFolder(node: FileTrieNode): boolean {
+  return node.isFolder && node.children.length > 0
+}
+
 function createFolderNode(
   currentSlug: FullSlug,
   node: FileTrieNode,
@@ -141,7 +147,7 @@ function createFolderNode(
   }
 
   for (const child of node.children) {
-    const childNode = child.isFolder
+    const childNode = showsAsFolder(child)
       ? createFolderNode(currentSlug, child, opts)
       : createFileNode(currentSlug, child)
     ul.appendChild(childNode)
@@ -208,7 +214,7 @@ async function setupExplorer(currentSlug: FullSlug) {
     // Create and insert new content
     const fragment = document.createDocumentFragment()
     for (const child of trie.children) {
-      const node = child.isFolder
+      const node = showsAsFolder(child)
         ? createFolderNode(currentSlug, child, opts)
         : createFileNode(currentSlug, child)
 

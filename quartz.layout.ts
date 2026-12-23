@@ -5,23 +5,11 @@ import * as Component from "./quartz/components"
 const standalonePages = ["Publications", "Projects"]
 const isStandalone = (slug?: string) => standalonePages.includes(slug ?? "")
 
-// Sidebar explorer: blog posts newest first; everything else folders first, then A–Z.
-// sortFn is sent to the browser as text, so it can't use anything defined outside it.
+// Sidebar explorer: Research Blog is a plain link to the blog page, without a dropdown of its
+// posts. filterFn is sent to the browser as text, so it can't use anything defined outside it.
 const explorer = Component.Explorer({
-  sortFn: (a, b) => {
-    const aPost = !a.isFolder && a.slug.startsWith("Research-Blog/") && a.data?.date
-    const bPost = !b.isFolder && b.slug.startsWith("Research-Blog/") && b.data?.date
-    if (aPost && bPost) {
-      return new Date(b.data!.date!).getTime() - new Date(a.data!.date!).getTime()
-    }
-    if (a.isFolder === b.isFolder) {
-      return a.displayName.localeCompare(b.displayName, undefined, {
-        numeric: true,
-        sensitivity: "base",
-      })
-    }
-    return a.isFolder ? -1 : 1
-  },
+  filterFn: (node) =>
+    node.slugSegment !== "tags" && !(!node.isFolder && node.slug.startsWith("Research-Blog/")),
 })
 
 // components shared across all pages
