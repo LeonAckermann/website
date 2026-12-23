@@ -383,3 +383,9 @@ li.section-li {
     display: none;
   }
 }
+
+// Collapsible callouts: keep the content column as wide as the box, so a long
+// code line scrolls inside its block instead of widening (and clipping) the text.
+.callout > .callout-content {
+  grid-template-columns: minmax(0, 1fr);
+}
