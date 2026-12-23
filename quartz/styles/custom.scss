@@ -289,39 +289,51 @@ sup > a[data-footnote-ref] {
   display: block;
 }
 
-// Post lists (Research Blog folder page, tag pages): show the tags in a row under the title
-// instead of in a narrow right-hand column, where several tags stacked on top of each other.
-// They are also shown on phones, where Quartz hides them.
+// Post lists (Research Blog folder page, tag pages): each entry looks like the top of the post it
+// links to: title, then the date, then the tags in the same style as on the post, with a thin
+// line between entries as on the Publications page. Shown on phones too, where Quartz hides tags.
+ul.section-ul {
+  margin-top: 1.5em;
+}
+
 li.section-li {
-  margin-bottom: 1.25em;
+  margin: 0;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--lightgray);
+
+  &:last-child {
+    border-bottom: none;
+  }
 
   & > .section {
-    grid-template-columns: fit-content(8em) 1fr;
-    align-items: baseline;
+    grid-template-columns: 1fr;
+    grid-template-areas: "title" "date" "tags";
 
     & > .desc {
-      grid-column: 2;
+      grid-area: title;
+    }
+
+    & > .meta {
+      grid-area: date;
+      margin: 0.2rem 0 0;
+      opacity: 1;
+      color: var(--darkgray);
     }
 
     & > .tags {
+      grid-area: tags;
       display: flex;
-      grid-column: 2;
       justify-content: flex-start;
-      gap: 0.35rem;
-      margin: 0.35rem 0 0;
-
-      a.internal.tag-link {
-        margin: 0;
-        padding: 0.05rem 0.45rem;
-        font-size: 0.8rem;
-        font-weight: normal;
-        color: var(--darkgray);
-      }
+      margin: 0.6rem 0 0;
     }
   }
 }
 
-// keep Quartz's compact look inside link previews
-.popover li.section-li > .section > .tags {
-  display: none;
+// link previews: title and date only
+.popover li.section-li > .section {
+  grid-template-columns: 1fr !important;
+
+  & > .tags {
+    display: none;
+  }
 }
