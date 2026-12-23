@@ -15,10 +15,10 @@ tags:
 
 ## Key findings
 
-- **HiddenBench's central assumption fails.** Evaluating every subset of hidden facts across all 80 tasks with both empirical voting and Lean 4 formal models shows that only 50 of the 291 facts whose necessity voting settles are needed. In 22 tasks, a single hidden fact suffices on its own (Sections 2 and 3).
-- **Correct votes no longer certify pooling.** A group can answer correctly with a fraction of its private information, and HiddenBench's GPT-4.1 acceptance filter is model-dependent: only 34 of the 59 single-fact-per-agent paper tasks pass that same filter under Muse Ember 1.1 (Section 3).
-- **Frontier models nearly saturate the benchmark.** On 13 tasks played by five newer models, Claude Opus 5.5, GPT 6.3 Astra and Gemini 4 Neon answer correctly in every discussion and GPT 6.2 Sol reaches 98%, though each of these four ran one discussion per task (Section 4).
-- **Facts reach voters on flat broadcast tasks.** Needed facts reach 87% to 100% of voters after the first round and 91% to 100% at the vote. Muse Ember 1.1, which ends at 38% accuracy, receives sufficient facts in every failed vote and refuses to believe colleagues (Sections 5 and 6).
+- **HiddenBench's central assumption fails.** Evaluating every subset of hidden facts across all 80 tasks with both empirical voting and Lean 4 formal models shows that only 50 of the 291 facts whose necessity voting settles are needed. In 22 tasks, a single hidden fact suffices on its own (<a href="#2-two-methods-for-computing-fact-contributions" data-no-popover="true">Sections 2</a> and <a href="#3-most-hidden-facts-are-not-needed" data-no-popover="true">3</a>).
+- **Correct votes no longer certify pooling.** A group can answer correctly with a fraction of its private information, and HiddenBench's GPT-4.1 acceptance filter is model-dependent: only 34 of the 59 single-fact-per-agent paper tasks pass that same filter under Muse Ember 1.1 (<a href="#3-most-hidden-facts-are-not-needed" data-no-popover="true">Section 3</a>).
+- **Frontier models nearly saturate the benchmark.** On 13 tasks played by five newer models, Claude Opus 5.5, GPT 6.3 Astra and Gemini 4 Neon answer correctly in every discussion and GPT 6.2 Sol reaches 98%, though each of these four ran one discussion per task (<a href="#4-frontier-models-nearly-saturate-the-benchmark" data-no-popover="true">Section 4</a>).
+- **Facts reach voters on flat broadcast tasks.** Needed facts reach 87% to 100% of voters after the first round and 91% to 100% at the vote. Muse Ember 1.1, which ends at 38% accuracy, receives sufficient facts in every failed vote and refuses to believe colleagues (<a href="#5-tracing-information-flow-with-plumb" data-no-popover="true">Sections 5</a> and <a href="#6-heard-yet-rejected" data-no-popover="true">6</a>).
 
 ## 1. The assumption behind HiddenBench
 
@@ -160,7 +160,7 @@ First, a separate labeller model (GPT-6 Luna) inspects every message independent
 
 Second, **Plumb** (a formally verified information-flow checker we are building at HTAIL) computes exact reachability across the discussion graph. Each message creates a directed channel from speaker to recipients carrying only the facts labelled as stated, while memory carries an agent's state from round to round. Plumb's core checker is proved sound in Lean 4: whenever a hidden fact cannot reach a voter along any path, the voter's output would be invariant to that fact's content under every possible agent strategy and execution order. That guarantee covers graph propagation rather than upstream LLM labelling.
 
-Comparing the set of facts reaching each voter against the empirical sufficiency table from Section 2 yields a **SOUND** verdict whenever the voter holds enough facts (and *BLOCKED*, *MISLED* or *UNDECIDED* otherwise).<span class="cite">[^verdicts]<span class="cite-tip">*BLOCKED* means no subset of the facts reaching the voter is sufficient. *MISLED* means a proper subset is sufficient yet the full received set drops below threshold. *UNDECIDED* means the empirical table cannot classify the received set. *MISLED* and *UNDECIDED* belong to this study's grading step, which compares Plumb's reachability result with the sufficiency table, and are not verdicts of Plumb itself.</span></span> Crossing SOUND status with vote correctness separates missing facts from ignored facts (<a href="#figure-3" data-no-popover="true">Figure 3</a>).
+Comparing the set of facts reaching each voter against the empirical sufficiency table from <a href="#2-two-methods-for-computing-fact-contributions" data-no-popover="true">Section 2</a> yields a **SOUND** verdict whenever the voter holds enough facts (and *BLOCKED*, *MISLED* or *UNDECIDED* otherwise).<span class="cite">[^verdicts]<span class="cite-tip">*BLOCKED* means no subset of the facts reaching the voter is sufficient. *MISLED* means a proper subset is sufficient yet the full received set drops below threshold. *UNDECIDED* means the empirical table cannot classify the received set. *MISLED* and *UNDECIDED* belong to this study's grading step, which compares Plumb's reachability result with the sufficiency table, and are not verdicts of Plumb itself.</span></span> Crossing SOUND status with vote correctness separates missing facts from ignored facts (<a href="#figure-3" data-no-popover="true">Figure 3</a>).
 
 [^verdicts]: *BLOCKED* means no subset of the facts reaching the voter is sufficient. *MISLED* means a proper subset is sufficient yet the full received set drops below threshold. *UNDECIDED* means the empirical table cannot classify the received set. *MISLED* and *UNDECIDED* belong to this study's grading step, which compares Plumb's reachability result with the sufficiency table, and are not verdicts of Plumb itself.
 
@@ -237,7 +237,7 @@ Of the original paper's 65 tasks, three were hand-authored, five adapted from hu
 
 ### Appendix B: Formal verification in Lean 4
 
-This appendix details the Lean 4 specification summarised in Section 2.3 using the festival evacuation task from <a href="#figure-1" data-no-popover="true">Figure 1</a>.
+This appendix details the Lean 4 specification summarised in <a href="#23-method-2-formal-verification-in-lean-4" data-no-popover="true">Section 2.3</a> using the festival evacuation task from <a href="#figure-1" data-no-popover="true">Figure 1</a>.
 
 **Encoding text as rules.** A `Puzzle` lists options, the correct answer, the number of hidden facts (zero-indexed in Lean, so `[1]` denotes fact 2) and elimination rules. Fact 1 (*Green Valley's closure applies only to tourists*) eliminates nothing and is omitted from `rules`. Only hidden facts appear in `Core.lean`:
 
@@ -302,7 +302,7 @@ theorem theft_smallest :
 
 *Table B3: Agreement between Lean 4 specifications and Muse Ember 1.1 voting. A task matches when all settled facts agree, excluding 9 tasks containing undecided facts. Closest-reading numbers select the best fit post hoc and are therefore optimistic.*
 
-<a href="#table-b4" data-no-popover="true">Table B4</a> breaks the 44-task comparison of Section 3 down by role. Agreeing facts lie on the diagonal of each block. Lean 4 rarely disputes a fact that voting calls needed, and both variants spread the facts that voting calls replaceable over all three roles.
+<a href="#table-b4" data-no-popover="true">Table B4</a> breaks the 44-task comparison of <a href="#3-most-hidden-facts-are-not-needed" data-no-popover="true">Section 3</a> down by role. Agreeing facts lie on the diagonal of each block. Lean 4 rarely disputes a fact that voting calls needed, and both variants spread the facts that voting calls replaceable over all three roles.
 
 
 <div id="table-b4"></div>
@@ -391,7 +391,7 @@ Bootstrapping across the 13 tasks yields 95% confidence intervals (CIs) of 21% t
 
 ### Appendix E: Hint-perturbation experiments
 
-Because adding soft-hint points improves agreement between Lean 4 and empirical voting (Section 3), misleading hints might derail a voter who already holds all logically decisive facts. Three perturbation experiments test this.
+Because adding soft-hint points improves agreement between Lean 4 and empirical voting (<a href="#3-most-hidden-facts-are-not-needed" data-no-popover="true">Section 3</a>), misleading hints might derail a voter who already holds all logically decisive facts. Three perturbation experiments test this.
 
 Under `CoreFav.lean`, HiddenBench's construction bias is directly visible: across 115 of 133 readings, a wrong option leads on shared facts alone (the right option never leads). Across 58 of 80 tasks, hidden facts give the right option more hint points than any rival (mean gain +0.84 points vs −0.21 per wrong option).
 
