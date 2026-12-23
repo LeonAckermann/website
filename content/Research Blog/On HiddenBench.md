@@ -1,7 +1,7 @@
 ---
 title: "On HiddenBench"
 date: 2026-12-21
-draft: false
+draft: true
 description: "Testing all 2,104 hidden-fact subsets with Muse Ember 1.1 votes and Lean 4 formal models shows that HiddenBench's full-pooling assumption fails across its own tasks, while frontier models now nearly saturate the benchmark."
 tags:
   - multi-agent
