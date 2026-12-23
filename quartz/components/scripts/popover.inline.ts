@@ -10,7 +10,8 @@ async function mouseEnterHandler(
   { clientX, clientY }: { clientX: number; clientY: number },
 ) {
   const link = (activeAnchor = this)
-  if (link.dataset.noPopover === "true") {
+  // footnote numbers show their own hover card (see custom.scss), not a page preview
+  if (link.dataset.noPopover === "true" || link.dataset.footnoteRef !== undefined) {
     return
   }
 
