@@ -62,7 +62,7 @@ To determine if enough information through message exchange arrived at an indivi
 
 **Step 1: Labelling.** A separate labeller model (GPT-6 Luna) reads every message on its own. For each hidden fact the model marks whether the message **states** it, only implies it as a **conclusion** or does **not state** it. 
 
-**Step 2: Tracing the information flow.** The formally verified information-flow checker Plumb turns each discussion into a graph. Plumb then computes exactly which hidden facts can reach each voter during the discussion given the labels computed in Step 1. 
+**Step 2: Tracing the information flow.** The formal information-flow checker Plumb turns each discussion into a graph. Plumb then computes exactly which hidden facts can reach each voter during the discussion given the labels computed in Step 1. 
 
 
 **Step 3: Compare with ``enough set''.** The Partial Fact Decomposition records which sets of hidden facts are enough to answer. A set counts as enough when a single Muse Ember 1.1 agent, given the shared facts and that set, votes correctly in at least 80% of its votes. Comparing the facts that reach a voter with this table gives one of four verdicts:
