@@ -67,8 +67,8 @@ To determine if enough information through message exchange arrived at an indivi
 
 **Step 3: compare with what is enough.** The sufficiency table (<a href="#21-data" data-no-popover="true">Section 2.1</a>) records which sets of hidden facts are enough to answer. A set counts as enough when a single Muse Ember 1.1 agent, given the shared facts and that set, votes correctly in at least 80% of its votes. Comparing the facts that reach a voter with this table gives one of four verdicts:
 
-- **SOUND**: The facts that reached the voter are enough. In <a href="#figure-1" data-no-popover="true">Figure 1</a>, Persons 3 and 4 receive fact 2 together with fact 3 or fact 4.
-- **BLOCKED**: The facts are not enough. In <a href="#figure-1" data-no-popover="true">Figure 1</a>, Persons 1 and 2 receive only facts 1 and 2.
+- **SOUND**: The facts that reached the voter are enough. 
+- **BLOCKED**: The facts are not enough. 
 
 **Step 4: Comparing the verdict with the vote.** Crossing the verdict with the vote separates four cases (right of <a href="#figure-1" data-no-popover="true">Figure 1</a>). A BLOCKED voter can still be correct by luck, while a BLOCKED voter who is wrong never received what they needed. A SOUND voter who is correct pooled the facts and used them. A SOUND voter who is wrong heard enough and did not believe it, a failure of reasoning rather than of delivery.
 
@@ -109,7 +109,7 @@ We further analyse why Muse Ember fails 62% of the time even with enough informa
 
 **Figure 5.** Belief rejection across the 13 shared tasks. Left: percentage of initially wrong voters who keep the exact same wrong option in the final vote. Right: percentage of messages containing explicit dismissals (such as "not in the given facts") identified via lexical search.
 
-Of Muse Ember 1.1's 214 initially wrong votes, 152 (71%) stay locked onto the same wrong option until the end, compared with 1 of 158 (0.6%) across the other four models combined. Nearly half of Muse Ember 1.1's messages (46%) reject external evidence as absent from the given facts, against at most 5% for the remaining models. Lexical search flags such a rejection from 139 of the 153 voters who ended wrong, compared with 41 of the 97 who ended right.
+Of Muse Ember 1.1's 214 initially wrong votes, 152 (71%) stay locked onto the same wrong option until the end, compared with 1 of 158 (0.6%) across the other four models combined. Nearly half of Muse Ember 1.1's messages (46%) reject external evidence as absent from the given facts, against at most 5% for the remaining models. 
 
 
 ## 4. Discussion and Summary
