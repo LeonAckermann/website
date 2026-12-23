@@ -22,6 +22,8 @@ import { BuildCtx } from "../../util/ctx"
 import { StaticResources } from "../../util/resources"
 interface FolderPageOptions extends FullPageLayout {
   sort?: (f1: QuartzPluginData, f2: QuartzPluginData) => number
+  showFolderCount?: boolean
+  groupByYear?: boolean
 }
 
 async function* processFolderInfo(
@@ -104,7 +106,12 @@ export const FolderPage: QuartzEmitterPlugin<Partial<FolderPageOptions>> = (user
   const opts: FullPageLayout = {
     ...sharedPageComponents,
     ...defaultListPageLayout,
-    pageBody: FolderContent({ sort: userOpts?.sort }),
+    pageBody: FolderContent({
+      sort: userOpts?.sort,
+      groupByYear: userOpts?.groupByYear,
+      // only when set, so an unset option keeps FolderContent's default
+      ...(userOpts?.showFolderCount !== undefined && { showFolderCount: userOpts.showFolderCount }),
+    }),
     ...userOpts,
   }
 

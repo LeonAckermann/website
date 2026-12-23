@@ -78,7 +78,8 @@ const config: QuartzConfig = {
       Plugin.AliasRedirects(),
       Plugin.ComponentResources(),
       Plugin.ContentPage(),
-      Plugin.FolderPage(),
+      // Research Blog page: posts under year headings and no item count, like Publications
+      Plugin.FolderPage({ showFolderCount: false, groupByYear: true }),
       Plugin.TagPage(),
       Plugin.ContentIndex({
         enableSiteMap: true,

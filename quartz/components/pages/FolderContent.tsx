@@ -17,6 +17,10 @@ interface FolderContentOptions {
   showFolderCount: boolean
   showSubfolders: boolean
   sort?: SortFn
+  /**
+   * Whether to put a year heading above the pages of each year
+   */
+  groupByYear?: boolean
 }
 
 const defaultOptions: FolderContentOptions = {
@@ -93,6 +97,7 @@ export default ((opts?: Partial<FolderContentOptions>) => {
     const listProps = {
       ...props,
       sort: options.sort,
+      groupByYear: options.groupByYear,
       allFiles: allPagesInFolder,
     }
 

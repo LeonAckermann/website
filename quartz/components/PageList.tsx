@@ -55,9 +55,18 @@ export function byDateAndAlphabeticalFolderFirst(cfg: GlobalConfiguration): Sort
 type Props = {
   limit?: number
   sort?: SortFn
+  // put a year heading above the first page of each year, as on the Publications page
+  groupByYear?: boolean
 } & QuartzComponentProps
 
-export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort }: Props) => {
+export const PageList: QuartzComponent = ({
+  cfg,
+  fileData,
+  allFiles,
+  limit,
+  sort,
+  groupByYear,
+}: Props) => {
   const sorter = sort ?? byDateAndAlphabeticalFolderFirst(cfg)
   let list = allFiles.sort(sorter)
   if (limit) {
@@ -66,11 +75,20 @@ export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort
 
   return (
     <ul class="section-ul">
-      {list.map((page) => {
+      {list.map((page, i) => {
         const title = page.frontmatter?.title
         const tags = page.frontmatter?.tags ?? []
+        const year = page.dates ? getDate(cfg, page)!.getFullYear() : undefined
+        const prev = list[i - 1]
+        const prevYear = prev?.dates ? getDate(cfg, prev)!.getFullYear() : undefined
+        const yearHeading = groupByYear && year !== undefined && year !== prevYear && (
+          <li class="section-year">
+            <h2>{year}</h2>
+          </li>
+        )
 
-        return (
+        return [
+          yearHeading,
           <li class="section-li">
             <div class="section">
               <p class="meta">
@@ -96,8 +114,8 @@ export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort
                 ))}
               </ul>
             </div>
-          </li>
-        )
+          </li>,
+        ]
       })}
     </ul>
   )

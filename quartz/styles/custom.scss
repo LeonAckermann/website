@@ -3,22 +3,27 @@
 // Publications and Projects pages: callouts in content/Publications.md and
 // content/Projects.md are restyled as a list with a badge and link buttons.
 
+// outlined button: links on Publications and Projects, and tags everywhere
+@mixin outline-button {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.6;
+  padding: 0 0.6rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  background: none;
+  color: var(--secondary);
+
+  &:hover {
+    background: var(--highlight);
+  }
+}
+
 @mixin link-buttons {
   a {
-    display: inline-block;
-    font-size: 0.85rem;
-    font-weight: 600;
-    line-height: 1.6;
-    padding: 0 0.6rem;
+    @include outline-button;
     margin: 0 0.3rem 0.3rem 0;
-    border: 1px solid var(--lightgray);
-    border-radius: 6px;
-    background: none;
-    color: var(--secondary);
-
-    &:hover {
-      background: var(--highlight);
-    }
 
     .external-icon {
       display: none;
@@ -289,16 +294,32 @@ sup > a[data-footnote-ref] {
   display: block;
 }
 
-// Post lists (Research Blog folder page, tag pages): each entry looks like the top of the post it
-// links to: title, then the date, then the tags in the same style as on the post, with a thin
-// line between entries as on the Publications page. Shown on phones too, where Quartz hides tags.
+// Tags (on posts, the Research Blog page and tag pages) look like the Publications buttons.
+ul.tags {
+  gap: 0.3rem;
+}
+
+a.internal.tag-link {
+  @include outline-button;
+  margin: 0;
+}
+
+// Post lists (Research Blog page, tag pages), styled like the Publications list: gray year
+// headings, then per post the title, the date as the details line, and the tags as buttons,
+// with a thin line between posts. Year headings come from FolderPage's groupByYear option.
 ul.section-ul {
-  margin-top: 1.5em;
+  margin-top: 0;
+}
+
+li.section-year h2 {
+  font-size: 1.1rem;
+  color: var(--gray);
+  margin: 1.5rem 0 0.5rem;
 }
 
 li.section-li {
-  margin: 0;
-  padding: 1rem 0;
+  margin: 0 0 1rem;
+  padding: 0 0 0.75rem;
   border-bottom: 1px solid var(--lightgray);
 
   &:last-child {
@@ -311,12 +332,30 @@ li.section-li {
 
     & > .desc {
       grid-area: title;
+
+      & > h3 {
+        font-family: var(--bodyFont);
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.6;
+        padding-bottom: 0.3rem;
+
+        & > a {
+          color: var(--dark);
+          line-height: 1.6;
+
+          &:hover {
+            color: var(--secondary);
+          }
+        }
+      }
     }
 
     & > .meta {
       grid-area: date;
-      margin: 0.2rem 0 0;
+      margin: 0 0 0.4rem;
       opacity: 1;
+      font-size: 0.95rem;
       color: var(--darkgray);
     }
 
@@ -324,7 +363,7 @@ li.section-li {
       grid-area: tags;
       display: flex;
       justify-content: flex-start;
-      margin: 0.6rem 0 0;
+      margin: 0;
     }
   }
 }
