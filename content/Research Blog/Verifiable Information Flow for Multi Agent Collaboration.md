@@ -70,7 +70,7 @@ To determine if enough information through message exchange arrived at an indivi
 - **SOUND**: The facts that reached the voter are enough. 
 - **BLOCKED**: The facts are not enough. 
 
-**Step 4: Comparing the verdict with the vote.** Crossing the verdict with the vote separates four cases (right of <a href="#figure-1" data-no-popover="true">Figure 1</a>). A BLOCKED voter can still be correct by luck, while a BLOCKED voter who is wrong never received what they needed. A SOUND voter who is correct pooled the facts and used them. A SOUND voter who is wrong heard enough and did not believe it, a failure of reasoning rather than of delivery.
+**Step 4: Comparing the verdict with the vote.** Comparing the verdict with the vote separates four cases (right of <a href="#figure-1" data-no-popover="true">Figure 1</a>). A BLOCKED voter can still be correct by luck, while a BLOCKED voter who is wrong never received what they needed. A SOUND voter who is correct pooled the facts and used them. A SOUND voter who is wrong heard enough and did not believe it, a failure of reasoning rather than of delivery.
 
 ## 3. Results
 
