@@ -133,11 +133,11 @@ HiddenBench lets every agent read every message, which maximises information exc
 ## 5. Limitations
 The study conveys the potential of information flow verification and formally verifiable multi-hop reasoning benchmarks. However there are also the following limitations:
 
-**1. Few tasks and few runs.** The five-model comparison covers 13 of the 80 tasks, chosen where the two methods of the Partial Fact Decomposition agree most, so it may favour tasks whose fact roles are unusually clean. Four models ran one discussion per task and Muse Ember 1.1 ran five. A perfect score on 13 tasks is still compatible with a true share of tasks with a wrong vote of up to 21% (one-sided 95% bound).
+**1. Few tasks and few runs.** The five-model comparison covers 13 of the 80 tasks chosen where the two methods of the Partial Fact Decomposition agree most. This task selection therefore may favour tasks whose fact roles are unusually clean. Four models ran one discussion per task and Muse Ember 1.1 ran five. A perfect score on 13 tasks is still compatible with a true share of tasks with a wrong vote of up to 21% (one-sided 95% bound).
 
 **2. One model decides what is enough.** The sufficiency table rests on Muse Ember 1.1 alone and on an 80% threshold. The Lean 4 specifications are model-free, but they encode how Claude Opus 5.5 agents read each task, and the two methods agree only moderately (Pearson correlation of 0.5, <a href="#partial-fact-decomposition" data-no-popover="true">Section 2.1</a>).
 
-**3. The proof covers the graph, not the labels.** Plumb's guarantee holds for the graph built from the labels in step 1. Whether a message states a fact is decided by GPT-6 Luna, and its labels were audited only by Claude Opus 5.5. Terse but correct statements can be missed, which lowers the measured delivery for GPT 6.2 Sol. No person checked the AI-written parts of the pipeline.
+**3. The proof covers the graph, not the labels.** Plumb's guarantee holds for the graph built from the labels in step 1. Whether a message states a fact is decided by GPT-6 Luna, and its labels were audited only by Claude Opus 5.5. Unclear but correct statements can be missed which lowers the measured delivery for GPT 6.2 Sol. No person checked the AI-written parts of the pipeline.
 
 
 
