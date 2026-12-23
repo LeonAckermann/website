@@ -288,3 +288,40 @@ sup > a[data-footnote-ref] {
 .cite:focus-within > .cite-tip {
   display: block;
 }
+
+// Post lists (Research Blog folder page, tag pages): show the tags in a row under the title
+// instead of in a narrow right-hand column, where several tags stacked on top of each other.
+// They are also shown on phones, where Quartz hides them.
+li.section-li {
+  margin-bottom: 1.25em;
+
+  & > .section {
+    grid-template-columns: fit-content(8em) 1fr;
+    align-items: baseline;
+
+    & > .desc {
+      grid-column: 2;
+    }
+
+    & > .tags {
+      display: flex;
+      grid-column: 2;
+      justify-content: flex-start;
+      gap: 0.35rem;
+      margin: 0.35rem 0 0;
+
+      a.internal.tag-link {
+        margin: 0;
+        padding: 0.05rem 0.45rem;
+        font-size: 0.8rem;
+        font-weight: normal;
+        color: var(--darkgray);
+      }
+    }
+  }
+}
+
+// keep Quartz's compact look inside link previews
+.popover li.section-li > .section > .tags {
+  display: none;
+}
