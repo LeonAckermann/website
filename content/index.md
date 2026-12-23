@@ -5,7 +5,7 @@ description: PhD student at Hasso Plattner Institute researching reliable, contr
 
 Hello! 
 
-My name is Leon and I'm a PhD Student at the Human-Centered Transformative AI Lab (HTAIL) at Hasso Plattner Institute under the supervision of [Georg Kaissis](https://www.g-k.ai/). 
+My name is Leon and I'm a PhD Student at the [Human-Centered Transformative AI Lab (HTAIL)](https://hpi.de/en/kaissis/) at Hasso Plattner Institute under the supervision of [Georg Kaissis](https://www.g-k.ai/). 
 
 My research is on multi-agent AI systems that people can rely on and control, that are researched in the open, and that work for humans.
 
@@ -22,7 +22,7 @@ Feel free to contact me on the channels listed [[Contact Me|here]].
 > [!news]
 > 🗺️ **Dec 9, 2026:** Released [Life Atlas](https://leonackermann.github.io/life-atlas/), an open-source app that turns your photos into a map of your life ([demo](https://leonackermann.github.io/life-atlas/demo/?tour=auto), [code](https://github.com/LeonAckermann/life-atlas))
 >
-> 🚀 **Nov 1, 2026:** Start of PhD at [Human-Centered Transformative AI Lab (HTAIL)](https://hpi.de/en/research/human-centered-transformative-ai-lab.html) at [Hasso Plattner Institute](https://hpi.de)
+> 🚀 **Nov 1, 2026:** Start of PhD at [Human-Centered Transformative AI Lab (HTAIL)](https://hpi.de/en/kaissis/) at [Hasso Plattner Institute](https://hpi.de)
 >
 > ✅ **Oct 25, 2026:** Paper accepted at [*Advances in Methods and Practices in Psychological Science*](https://journals.sagepub.com/home/AMP) ([paper](https://journals.sagepub.com/doi/10.1177/25152459261454622))
 >
