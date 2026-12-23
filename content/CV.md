@@ -14,7 +14,7 @@ tags:
 
 ## Publications
 
-- **Nov 2026:** Eijsbroek, V. C., **Ackermann, L.**, et al. [Multiple Methods for Visualizing Human Language: A Tutorial for Social and Behavioral Scientists](https://journals.sagepub.com/doi/10.1177/25152459261454622). Advances in Methods and Practices in Psychological Science.
+- **Nov 2026:** Eijsbroek, V. C., Nilsson, A. H., **Ackermann, L.**, et al. [Multiple Methods for Visualizing Human Language: A Tutorial for Social and Behavioral Scientists](https://journals.sagepub.com/doi/10.1177/25152459261454622). Advances in Methods and Practices in Psychological Science.
 - **Dec 2024:** **Ackermann, L.**, et al. [On the Transferability of Parameter-Efficient Continual Learning for Vision Transformers](https://openreview.net/pdf?id=s8tjQ3dWFP). NeurIPS 2024 Workshop on Fine-Tuning in Modern Machine Learning: Principles and Scalability.
 - **May 2024:** **Ackermann, L.**, et al. [On the Relationship between Skill Neurons and Robustness in Prompt Tuning](https://aclanthology.org/2024.lrec-main.1086.pdf). COLING 2024.
 

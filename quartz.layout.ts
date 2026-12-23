@@ -1,6 +1,10 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
+// pages with their own list or card layout: no sidebar of backlinks and recent writing
+const standalonePages = ["Publications", "Projects"]
+const isStandalone = (slug?: string) => standalonePages.includes(slug ?? "")
+
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
@@ -49,19 +53,26 @@ export const defaultContentPageLayout: PageLayout = {
   ],
   right: [
     Component.DesktopOnly(Component.TableOfContents()),
-    Component.Backlinks(),
-    Component.RecentNotes({
-      title: "Recent writing",
-      limit: 5,
-      showTags: false,
-      filter: (f) => f.slug?.startsWith("Research-Blog/") ?? false,
+    Component.ConditionalRender({
+      component: Component.Backlinks(),
+      condition: (page) => !isStandalone(page.fileData.slug),
+    }),
+    Component.ConditionalRender({
+      component: Component.RecentNotes({
+        title: "Recent writing",
+        limit: 5,
+        showTags: false,
+        filter: (f) =>
+          (f.slug?.startsWith("Research-Blog/") ?? false) && !f.slug?.endsWith("/index"),
+      }),
+      condition: (page) => !isStandalone(page.fileData.slug),
     }),
   ],
 }
 
 // components for pages that display lists of pages  (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
-  beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
+  beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle()],
   left: [
     Component.PageTitle(),
     Component.MobileOnly(Component.Spacer()),

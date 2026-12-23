@@ -1,5 +1,6 @@
 ---
 title: Welcome
+description: PhD student in human-centered AI at Hasso Plattner Institute. Publications, projects and writing.
 ---
 
 Hello! 
