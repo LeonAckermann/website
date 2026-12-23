@@ -114,7 +114,7 @@ Of Muse Ember 1.1's 214 initially wrong votes, 152 (71%) stay locked onto the sa
 
 ## 4. Discussion and Summary
 
-The results show that HiddenBench is close to or already saturated by frontier models. Plumb together with the Partial Fact Decomposition allowed us to formally separate information flow from individual and collective model behavior. These results let us derive two takeaways:
+The results show that HiddenBench is close to or already saturated by frontier models. Plumb together with the Partial Fact Decomposition allowed us to formally separate information flow from individual and collective model behavior. These results let us propose two approaches forward.
 
 **1. The need for multi-hop formalized benchmarks**
 
