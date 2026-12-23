@@ -1,6 +1,7 @@
 ---
 title: Robust Skill Neurons
 date: 2025-11-21
+description: "A write-up of my Bachelor's thesis, published at COLING 2024. Skill neurons in a Transformer's feed-forward layers encode a task, and models that stay robust to adversarial inputs activate the same skill neurons as on unaltered inputs."
 draft: false
 tags:
   - mechinterp

@@ -78,6 +78,8 @@ export const PageList: QuartzComponent = ({
       {list.map((page, i) => {
         const title = page.frontmatter?.title
         const tags = page.frontmatter?.tags ?? []
+        // the summary written in the post's description field (not Quartz's generated excerpt)
+        const summary = page.frontmatter?.description
         const year = page.dates ? getDate(cfg, page)!.getFullYear() : undefined
         const prev = list[i - 1]
         const prevYear = prev?.dates ? getDate(cfg, prev)!.getFullYear() : undefined
@@ -101,6 +103,7 @@ export const PageList: QuartzComponent = ({
                   </a>
                 </h3>
               </div>
+              {summary && <p class="summary">{summary}</p>}
               <ul class="tags">
                 {tags.map((tag) => (
                   <li>

@@ -1,6 +1,7 @@
 ---
 title: Thoughts on AI
 date: 2026-02-01
+description: "Why do major AI companies talk so much about the existential risk of AGI? I trace that story to the TESCREAL bundle of ideologies, argue that it distracts from the harms AI causes right now, and look at what meaningful, well-scoped AI research could be instead."
 draft: false
 tags:
   - tescreal

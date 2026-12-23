@@ -305,8 +305,9 @@ a.internal.tag-link {
 }
 
 // Post lists (Research Blog page, tag pages), styled like the Publications list: gray year
-// headings, then per post the title, the date as the details line, and the tags as buttons,
-// with a thin line between posts. Year headings come from FolderPage's groupByYear option.
+// headings, then per post the title, the date as the details line, the summary from the post's
+// description field and the tags as buttons, with a thin line between posts.
+// Year headings come from FolderPage's groupByYear option.
 ul.section-ul {
   margin-top: 0;
 }
@@ -328,7 +329,7 @@ li.section-li {
 
   & > .section {
     grid-template-columns: 1fr;
-    grid-template-areas: "title" "date" "tags";
+    grid-template-areas: "title" "date" "summary" "tags";
 
     & > .desc {
       grid-area: title;
@@ -359,6 +360,11 @@ li.section-li {
       color: var(--darkgray);
     }
 
+    & > .summary {
+      grid-area: summary;
+      margin: 0 0 0.6rem;
+    }
+
     & > .tags {
       grid-area: tags;
       display: flex;
@@ -372,6 +378,7 @@ li.section-li {
 .popover li.section-li > .section {
   grid-template-columns: 1fr !important;
 
+  & > .summary,
   & > .tags {
     display: none;
   }
