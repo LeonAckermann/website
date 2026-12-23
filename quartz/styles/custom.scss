@@ -166,3 +166,29 @@ article.projects {
     padding: 0.1rem 0.45rem;
   }
 }
+
+// Homepage news: the [!news] callout in content/index.md is a scrollable box.
+// The bottom fades out; extra bottom padding lets the last item scroll clear of the fade.
+.callout[data-callout="news"] {
+  border: 1px solid var(--lightgray);
+  border-radius: 8px;
+  background: none;
+  padding: 0;
+
+  & > .callout-title {
+    display: none;
+  }
+
+  & > .callout-content {
+    display: block;
+    max-height: 15rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding: 0.75rem 1rem 2.5rem;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+
+    & > p {
+      margin: 0 0 0.75rem;
+    }
+  }
+}
