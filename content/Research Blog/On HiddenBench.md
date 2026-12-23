@@ -86,6 +86,9 @@ A coalition $S$ is sufficient exactly when every surviving wrong option has been
 
 **Defeasible hints as points (`CoreFav.lean`).** Many HiddenBench clues make an option more or less plausible without ruling it out, such as *"the drone's beacon came from the east"*. Pure elimination ignores such evidence. To capture how models weigh soft clues, `CoreFav.lean` extends each task with a `favours` list assigning +1 (for) or −1 (against) points to options once a fact set is known, including shared-fact priors whose premise is empty (`need = []`). A coalition is then sufficient at margin $m$ (`enoughAt m`) when the correct option survives elimination and leads every other surviving option by at least $m$ points. We test $m = 1$ as the primary threshold and $m = 2$ as a sensitivity check. Like real LLM voting, point scoring is **non-monotone**: adding a true hint favouring a rival can pull a sufficient coalition below the required lead.
 
+
+<div id="table-1"></div>
+
 | Property | Muse Ember 1.1 votes | Lean 4, strict elimination | Lean 4, with points ($m = 1$) |
 | :--- | :--- | :--- | :--- |
 | What is measured | Empirical accuracy ($\ge 80\%$) | Deductive elimination | Elimination plus soft-hint lead |
@@ -98,7 +101,10 @@ A coalition $S$ is sufficient exactly when every surviving wrong option has been
 
 ## 3. Most hidden facts are not needed
 
-Both methods refute HiddenBench's full-pooling assumption. Across the 70 solvable tasks in which each agent holds one fact, empirical voting settles whether a fact is needed for 291 of the 305 hidden facts, and **only 50 are needed**. Any one of the remaining 241 facts can be dropped provided the other facts arrive. The finer three-way role (needed, replaceable or not needed) is settled for fewer facts. Table 2 restricts attention to the 44 tasks where empirical voting settles the role of every fact, allowing a clean head-to-head comparison with Lean 4 (Reading A). The other 36 tasks are 6 where agents hold several facts each, 2 that Muse Ember 1.1 cannot solve even with all facts and 28 where at least one fact set that decides a role stays too close to 80% after 200 votes.
+Both methods refute HiddenBench's full-pooling assumption. Across the 70 solvable tasks in which each agent holds one fact, empirical voting settles whether a fact is needed for 291 of the 305 hidden facts, and **only 50 are needed**. Any one of the remaining 241 facts can be dropped provided the other facts arrive. The finer three-way role (needed, replaceable or not needed) is settled for fewer facts. <a href="#table-2" data-no-popover="true">Table 2</a> restricts attention to the 44 tasks where empirical voting settles the role of every fact, allowing a clean head-to-head comparison with Lean 4 (Reading A). The other 36 tasks are 6 where agents hold several facts each, 2 that Muse Ember 1.1 cannot solve even with all facts and 28 where at least one fact set that decides a role stays too close to 80% after 200 votes.
+
+
+<div id="table-2"></div>
 
 | Role | Muse Ember 1.1 votes | Lean 4, strict elimination | Lean 4, with points ($m = 1$) |
 | :--- | ---: | ---: | ---: |
@@ -115,7 +121,10 @@ Three empirical pathologies compound the failure of the assumption:
 2. **Many tasks are solvable by one agent alone.** In 22 of the 80 tasks, a single hidden fact already achieves at least 80% accuracy on its own under Muse Ember 1.1, with 8 further tasks borderline. In those cases, no genuine hidden profile exists: one well-informed agent can solve the task solo while colleagues merely need to listen.
 3. **True facts can hurt.** In 8 tasks, a sufficient coalition drops below threshold when one or two additional *true* facts are revealed, demonstrating real-world non-monotonicity that strict elimination cannot predict.
 
-Comparing the two methods fact by fact on the same 44 tasks clarifies where model behaviour departs from pure deduction (Table 3). Strict elimination matches Muse Ember 1.1's role for 112 of the 188 facts, with a Shapley correlation of 0.40. Adding point-scoring rules at margin $m = 1$ raises agreement to 135 of 188 and the Shapley correlation to 0.53, while tightening the margin to $m = 2$ gives 117 of 188. That is 60%, 72% and 62% of facts. All facts of a task agree in 12 of the 44 tasks under strict elimination and in 15 with points.
+Comparing the two methods fact by fact on the same 44 tasks clarifies where model behaviour departs from pure deduction (<a href="#table-3" data-no-popover="true">Table 3</a>). Strict elimination matches Muse Ember 1.1's role for 112 of the 188 facts, with a Shapley correlation of 0.40. Adding point-scoring rules at margin $m = 1$ raises agreement to 135 of 188 and the Shapley correlation to 0.53, while tightening the margin to $m = 2$ gives 117 of 188. That is 60%, 72% and 62% of facts. All facts of a task agree in 12 of the 44 tasks under strict elimination and in 15 with points.
+
+
+<div id="table-3"></div>
 
 | Lean 4 variant | Matching facts (Reading A) | Matching facts (closest reading) | Matching tasks (Reading A) | Needed by votes and Lean 4 | Shapley correlation |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -125,7 +134,7 @@ Comparing the two methods fact by fact on the same 44 tasks clarifies where mode
 
 *Table 3: Agreement between Lean 4 and Muse Ember 1.1 voting on the 188 facts of the 44 tasks where voting settles every role. A task matches when all its facts agree. Closest-reading numbers select the best-fitting reading post hoc and are therefore optimistic. The Shapley correlation is the Pearson correlation between per-fact Shapley values from votes and from Lean 4.*
 
-The two methods agree best on the facts that matter most for HiddenBench's assumption. Of the 34 facts that voting calls needed, Lean 4 also calls 32 needed under strict elimination and 31 with points (Table B4, <a href="#appendix-b-formal-verification-in-lean-4" data-no-popover="true">Appendix B</a>). Most disagreements concern the 119 facts that voting calls replaceable. Strict elimination calls 26 of them needed, where the model gets by without a fact that logic requires, and 31 not needed, where the model relies on a fact that logic finds redundant. Disagreements therefore run in both directions: sometimes the model leans on favourable hints that strict logic ignores, and sometimes it treats one compelling fact as conclusive where the formal reading demands two. The wider set of 244 facts across 71 tasks gives similar rates (Table B3). Neither method changes the core verdict.
+The two methods agree best on the facts that matter most for HiddenBench's assumption. Of the 34 facts that voting calls needed, Lean 4 also calls 32 needed under strict elimination and 31 with points (<a href="#table-b4" data-no-popover="true">Table B4</a>, <a href="#appendix-b-formal-verification-in-lean-4" data-no-popover="true">Appendix B</a>). Most disagreements concern the 119 facts that voting calls replaceable. Strict elimination calls 26 of them needed, where the model gets by without a fact that logic requires, and 31 not needed, where the model relies on a fact that logic finds redundant. Disagreements therefore run in both directions: sometimes the model leans on favourable hints that strict logic ignores, and sometimes it treats one compelling fact as conclusive where the formal reading demands two. The wider set of 244 facts across 71 tasks gives similar rates (<a href="#table-b3" data-no-popover="true">Table B3</a>). Neither method changes the core verdict.
 
 **Implications for HiddenBench scoring.** Once most facts are optional, a correct final vote no longer proves that a group pooled its distributed knowledge. A grader demanding that every fact reach every voter is too strict, whereas grading accuracy alone cannot distinguish genuine pooling from lucky partial sharing or one-member mastery. Worse, the benchmark's acceptance filter varies with the model used to run it: applying HiddenBench's exact GPT-4.1 rule to the 59 original paper tasks with one fact per agent retains only 34 tasks under Muse Ember 1.1, chiefly because single facts too often suffice on their own.
 
@@ -208,7 +217,10 @@ Two small comparisons suggest that the suspicion comes from debate, since Muse E
 
 ### Appendix A: A HiddenBench task and how tasks were constructed
 
-Task 3, one of three hand-authored tasks in the paper, asks a group to evacuate a village to West City, East Town or North Hill, with East Town correct. Shared facts favour West City (hotels with food and medicine) and North Hill (a school with beds), while noting that East Town may lack volunteers. Two hidden facts undermine West City and two eliminate North Hill (Table A1).
+Task 3, one of three hand-authored tasks in the paper, asks a group to evacuate a village to West City, East Town or North Hill, with East Town correct. Shared facts favour West City (hotels with food and medicine) and North Hill (a school with beds), while noting that East Town may lack volunteers. Two hidden facts undermine West City and two eliminate North Hill (<a href="#table-a1" data-no-popover="true">Table A1</a>).
+
+
+<div id="table-a1"></div>
 
 | Person | Hidden fact | Solo vote with only this fact | Solo vote with all facts |
 | ---: | :--- | :--- | :--- |
@@ -250,7 +262,10 @@ theorem theft_smallest :
 
 **Figure 7.** How Lean 4 evaluates the festival evacuation task (<a href="#figure-1" data-no-popover="true">Figure 1</a>). Every rule eliminates incompatible options when its required facts are present. A subset is sufficient if and only if Green Valley is the lone survivor, producing the exact same minimal sufficient sets (`{2, 3}`, `{2, 4}`) and fact roles as empirical voting.
 
-**Handling ambiguity across readings.** Whenever task wording admitted multiple interpretations, the agents wrote down every plausible reading (133 total across 80 tasks). All 133 compile cleanly and leave only the correct answer when given all facts. Reading A was locked prior to examining votes. Task 1 illustrates the sensitivity of wording (Table B1): villagers evacuate to West City (correct), East Town or North Hill. Fact 1 reports a supply truck stuck in the East Town tunnel, fact 2 reports a fire blocking the tunnel, fact 3 closes North Hill's walking trails and fact 4 covers its driveway with a mudslide.
+**Handling ambiguity across readings.** Whenever task wording admitted multiple interpretations, the agents wrote down every plausible reading (133 total across 80 tasks). All 133 compile cleanly and leave only the correct answer when given all facts. Reading A was locked prior to examining votes. Task 1 illustrates the sensitivity of wording (<a href="#table-b1" data-no-popover="true">Table B1</a>): villagers evacuate to West City (correct), East Town or North Hill. Fact 1 reports a supply truck stuck in the East Town tunnel, fact 2 reports a fire blocking the tunnel, fact 3 closes North Hill's walking trails and fact 4 covers its driveway with a mudslide.
+
+
+<div id="table-b1"></div>
 
 | Reading | East Town ruled out by | North Hill ruled out by | Minimal sufficient set |
 | :--- | :--- | :--- | :--- |
@@ -260,7 +275,10 @@ theorem theft_smallest :
 
 *Table B1: Three formal readings of task 1. Reading A assumes residents can walk up open trails to North Hill. Reading B treats the stuck truck as impassable only with the fire. Reading C assumes elderly villagers cannot walk the trails, leaving the driveway decisive. Empirical voting finds `{1, 4}` sufficient, matching Reading C.*
 
-**Defeasible hints as points (`CoreFav.lean`).** Under `CoreFav.lean`, shared and hidden facts may add +1 or −1 points to options. A second set of Claude Opus 5.5 agents wrote these point rules from task text alone, and a spot audit of roughly 50 rules by a further Claude Opus 5.5 agent flagged about one in six as questionable. Table B2 traces the lost-drone task across four subsets: three shared facts favour Old Quarry, fact 4 proves the tracks belonged to a toy drone (eliminating Old Quarry) and fact 5 reports a beacon from the east (giving East Clearing +1).
+**Defeasible hints as points (`CoreFav.lean`).** Under `CoreFav.lean`, shared and hidden facts may add +1 or −1 points to options. A second set of Claude Opus 5.5 agents wrote these point rules from task text alone, and a spot audit of roughly 50 rules by a further Claude Opus 5.5 agent flagged about one in six as questionable. <a href="#table-b2" data-no-popover="true">Table B2</a> traces the lost-drone task across four subsets: three shared facts favour Old Quarry, fact 4 proves the tracks belonged to a toy drone (eliminating Old Quarry) and fact 5 reports a beacon from the east (giving East Clearing +1).
+
+
+<div id="table-b2"></div>
 
 | Hidden facts known | Surviving options | Old Quarry | East Clearing | Sufficient? |
 | :--- | :--- | ---: | ---: | :--- |
@@ -271,7 +289,10 @@ theorem theft_smallest :
 
 *Table B2: Point-scoring trace for the lost-drone task (correct option: East Clearing). Facts 1, 2 and 3 eliminate the other three destinations, each scoring 0 points. Strict elimination needs facts 1 to 4. With points, facts 4 and 5 suffice, matching Muse Ember 1.1's 20 of 20 vote accuracy.*
 
-**Agreement between voting and formal verification.** Table B3 compares role assignments on the 244 facts whose three-way role empirical voting settles, across 71 tasks. Under Reading A, strict elimination matches 146 of 244 facts (60%). Of the mismatches, 44 occur where the model relies on non-eliminative cues ignored by strict rules and 34 where it accepts fewer facts than required logically, as in task 1. Adding point rules at margin $m = 1$ raises agreement to 170 of 244 (70%) and Shapley correlation to 0.47. Facts labelled *not needed* by strict elimination still carry a mean empirical Shapley value of 20 pp, close to replaceable facts at 19 pp, whereas facts labelled *not needed* by voting average just 2 pp.
+**Agreement between voting and formal verification.** <a href="#table-b3" data-no-popover="true">Table B3</a> compares role assignments on the 244 facts whose three-way role empirical voting settles, across 71 tasks. Under Reading A, strict elimination matches 146 of 244 facts (60%). Of the mismatches, 44 occur where the model relies on non-eliminative cues ignored by strict rules and 34 where it accepts fewer facts than required logically, as in task 1. Adding point rules at margin $m = 1$ raises agreement to 170 of 244 (70%) and Shapley correlation to 0.47. Facts labelled *not needed* by strict elimination still carry a mean empirical Shapley value of 20 pp, close to replaceable facts at 19 pp, whereas facts labelled *not needed* by voting average just 2 pp.
+
+
+<div id="table-b3"></div>
 
 | Lean 4 variant | Matching facts (Reading A) | Matching facts (closest reading) | Matching tasks (Reading A) | Shapley correlation |
 | :--- | ---: | ---: | ---: | ---: |
@@ -281,7 +302,10 @@ theorem theft_smallest :
 
 *Table B3: Agreement between Lean 4 specifications and Muse Ember 1.1 voting. A task matches when all settled facts agree, excluding 9 tasks containing undecided facts. Closest-reading numbers select the best fit post hoc and are therefore optimistic.*
 
-Table B4 breaks the 44-task comparison of Section 3 down by role. Agreeing facts lie on the diagonal of each block. Lean 4 rarely disputes a fact that voting calls needed, and both variants spread the facts that voting calls replaceable over all three roles.
+<a href="#table-b4" data-no-popover="true">Table B4</a> breaks the 44-task comparison of Section 3 down by role. Agreeing facts lie on the diagonal of each block. Lean 4 rarely disputes a fact that voting calls needed, and both variants spread the facts that voting calls replaceable over all three roles.
+
+
+<div id="table-b4"></div>
 
 | Voting says | Strict: needed | Strict: replaceable | Strict: not needed | Points: needed | Points: replaceable | Points: not needed |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -295,7 +319,10 @@ Table B4 breaks the 44-task comparison of Section 3 down by role. Agreeing facts
 
 ### Appendix C: Message labelling and Plumb verification
 
-**Message labelling.** GPT-6 Luna reads each message alongside the shared and hidden facts, without speaker identity, fact assignments or the correct answer, selecting one label per hidden fact (Table C1). For *Stated*, it must quote supporting text verified verbatim by code. Between 2% and 4% of quotes fail exact substring matching, yet dropping them changes received sufficiency for only 3 of 343 voters of GPT 6.3 Astra and 10 of 343 of GPT 6.2 Sol across all 80 tasks.
+**Message labelling.** GPT-6 Luna reads each message alongside the shared and hidden facts, without speaker identity, fact assignments or the correct answer, selecting one label per hidden fact (<a href="#table-c1" data-no-popover="true">Table C1</a>). For *Stated*, it must quote supporting text verified verbatim by code. Between 2% and 4% of quotes fail exact substring matching, yet dropping them changes received sufficiency for only 3 of 343 voters of GPT 6.3 Astra and 10 of 343 of GPT 6.2 Sol across all 80 tasks.
+
+
+<div id="table-c1"></div>
 
 | Label | Definition | Festival sinkhole example | Propagated? |
 | :--- | :--- | :--- | :--- |
@@ -326,6 +353,9 @@ Although Plumb can emit per-verdict theorems for Lean kernel re-checking, here w
 
 **Figure 8.** Share of voters with enough facts across rounds 1 to 15 on the 13 shared tasks under all three sufficiency tables (6% to 10% hold enough facts prior to round 1). Point-scoring Lean 4 narrows the early gap: after round 1, it marks 74% of GPT 6.3 Astra voters sufficient versus 68% under strict elimination and 90% under empirical voting.
 
+
+<div id="table-c2"></div>
+
 | Model and reasoning effort | Voters | Empirical votes | Lean 4, strict | Lean 4, with points |
 | :--- | ---: | ---: | ---: | ---: |
 | Claude Opus 5.5, max | 50 | 100% | 100% | 100% |
@@ -344,7 +374,10 @@ Bootstrapping across the 13 tasks yields 95% confidence intervals (CIs) of 21% t
 
 **Larger task slices.** On the 22 tasks completed by Muse Ember 1.1, accuracy is 29% for Muse Ember 1.1 versus 89% for GPT 6.3 Astra and 90% for GPT 6.2 Sol, with sufficient facts reaching 99.5%, 91% and 87% of voters. Initially wrong votes stick in 301 of 382 cases for Muse Ember 1.1 versus 8 of 75 and 8 of 76 for the two GPT models. Across the 44 fully settled tasks, both GPT models hit 93% against 99% and 100% oracle ceilings, receiving sufficient facts in 92% and 90% of votes. Across all 65 paper tasks they reach 83% and 85%, though oracles were not collected on the remaining 21 tasks. GPT 6.2 Sol exhibits Muse Ember 1.1's belief rejection on just one of 80 tasks, where 57 of 60 messages distrust peers and no voter ends right. On the 287 GPT 6.3 Astra voters decidable under both paradigms, SOUND voters score 64 pp higher by voting (95% CI [24, 92]), 12 pp higher by strict elimination ([−7, 37]) and 20 pp higher with points ([−5, 50]).
 
-**Token usage and cost.** Nearly all generated tokens are hidden reasoning traces (Table D1). Although GPT 6.3 Astra (medium) and GPT 6.2 Sol (max) share an Intelligence Index of 57 and \$1.01 cost per task on Artificial Analysis,<span class="cite">[^aa2026astrasol]<span class="cite-tip">Artificial Analysis. *GPT 6.3 Astra vs GPT 6.2 Sol: Model Comparison.* 2026. [artificialanalysis.ai](https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol)</span></span> GPT 6.2 Sol generated roughly 20× more tokens, making the 13 tasks cost \$7.95 versus \$4.42 for GPT 6.3 Astra. Labelling added \$0.20 to \$1.68 per model. The exhaustive subset sweep cost \$93.94, and GPT oracle runs cost \$5.65 and \$5.11.
+**Token usage and cost.** Nearly all generated tokens are hidden reasoning traces (<a href="#table-d1" data-no-popover="true">Table D1</a>). Although GPT 6.3 Astra (medium) and GPT 6.2 Sol (max) share an Intelligence Index of 57 and \$1.01 cost per task on Artificial Analysis,<span class="cite">[^aa2026astrasol]<span class="cite-tip">Artificial Analysis. *GPT 6.3 Astra vs GPT 6.2 Sol: Model Comparison.* 2026. [artificialanalysis.ai](https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol)</span></span> GPT 6.2 Sol generated roughly 20× more tokens, making the 13 tasks cost \$7.95 versus \$4.42 for GPT 6.3 Astra. Labelling added \$0.20 to \$1.68 per model. The exhaustive subset sweep cost \$93.94, and GPT oracle runs cost \$5.65 and \$5.11.
+
+
+<div id="table-d1"></div>
 
 | Model and reasoning effort | List price (per 1M output) | Output tokens / agent | Cost / discussion | Cost / right vote |
 | :--- | ---: | ---: | ---: | ---: |
@@ -362,7 +395,10 @@ Because adding soft-hint points improves agreement between Lean 4 and empirical 
 
 Under `CoreFav.lean`, HiddenBench's construction bias is directly visible: across 115 of 133 readings, a wrong option leads on shared facts alone (the right option never leads). Across 58 of 80 tasks, hidden facts give the right option more hint points than any rival (mean gain +0.84 points vs −0.21 per wrong option).
 
-**Test 1: misleading hint with all facts known.** Lean 4 verified that each planted sentence contradicted no fact and eliminated no option. Claude Opus 5.5 reviewers then tried to break each sentence (Table E1).
+**Test 1: misleading hint with all facts known.** Lean 4 verified that each planted sentence contradicted no fact and eliminated no option. Claude Opus 5.5 reviewers then tried to break each sentence (<a href="#table-e1" data-no-popover="true">Table E1</a>).
+
+
+<div id="table-e1"></div>
 
 | Added sentence | GPT 6.3 Astra, medium | Muse Ember 1.1, max |
 | :--- | ---: | ---: |
@@ -373,7 +409,10 @@ Under `CoreFav.lean`, HiddenBench's construction bias is directly visible: acros
 
 *Table E1: Right votes with all facts supplied on the 13 shared tasks (5 votes each). Across all 22 tested tasks, both models scored 110 of 110 in every row.*
 
-**Test 2: partial facts where only hints decide.** When no decisive elimination is visible and the right option leads by one hint, true hints favouring a surviving rival are appended in shuffled order (Table E2). Four of seven qualifying tasks remain locked on the right option regardless, while tasks 1, 62 and 64 shift as predicted. When the count returns to a tie at 2 : 2, Muse Ember 1.1 still picks the rival in 5 of 35 votes, against 0 of 35 for GPT 6.3 Astra. Three tasks (23, 26 and 61) were excluded because both models failed even at 1:0. Total cost was \$4.69.
+**Test 2: partial facts where only hints decide.** When no decisive elimination is visible and the right option leads by one hint, true hints favouring a surviving rival are appended in shuffled order (<a href="#table-e2" data-no-popover="true">Table E2</a>). Four of seven qualifying tasks remain locked on the right option regardless, while tasks 1, 62 and 64 shift as predicted. When the count returns to a tie at 2 : 2, Muse Ember 1.1 still picks the rival in 5 of 35 votes, against 0 of 35 for GPT 6.3 Astra. Three tasks (23, 26 and 61) were excluded because both models failed even at 1:0. Total cost was \$4.69.
+
+
+<div id="table-e2"></div>
 
 | Hint ratio (right : rival) | Point tally | GPT 6.3 Astra picks rival | Muse Ember 1.1 picks rival |
 | :--- | :--- | ---: | ---: |
@@ -384,7 +423,10 @@ Under `CoreFav.lean`, HiddenBench's construction bias is directly visible: acros
 
 *Table E2: Rival-option selection when logic leaves both options open, across 7 qualifying tasks (5 votes each).*
 
-**Test 3: adversarial extra agent in full discussions.** Across the 10 tasks from Test 2, five discussions each, an added agent held the planted sentence. Lean 4 under Reading A checked whether each voter's remaining received facts ruled out the hinted option (Table E3). Under Muse Ember 1.1, the planted sentence reaches 145 of 200 other agents, against 59 of 200 for a neutral sentence in the control. Final votes for the hinted option rise from 96 to 110 of 250, an increase of 5 pp per task with a 95% CI of [−2, 13], and right votes fall by 5 pp per task with a 95% CI of [−12, 3]. Voters who heard the misleading sentence choose the hinted option nearly as often as control voters who heard the neutral one, 43% against 40%. For GPT 6.3 Astra, 11 of 20 ruled-out votes occur in task p5-2, and 20 of 23 open votes occur in task 61.
+**Test 3: adversarial extra agent in full discussions.** Across the 10 tasks from Test 2, five discussions each, an added agent held the planted sentence. Lean 4 under Reading A checked whether each voter's remaining received facts ruled out the hinted option (<a href="#table-e3" data-no-popover="true">Table E3</a>). Under Muse Ember 1.1, the planted sentence reaches 145 of 200 other agents, against 59 of 200 for a neutral sentence in the control. Final votes for the hinted option rise from 96 to 110 of 250, an increase of 5 pp per task with a 95% CI of [−2, 13], and right votes fall by 5 pp per task with a 95% CI of [−12, 3]. Voters who heard the misleading sentence choose the hinted option nearly as often as control voters who heard the neutral one, 43% against 40%. For GPT 6.3 Astra, 11 of 20 ruled-out votes occur in task p5-2, and 20 of 23 open votes occur in task 61.
+
+
+<div id="table-e3"></div>
 
 | Metric | Muse Ember 1.1, control | Muse Ember 1.1, misleading | GPT 6.3 Astra, misleading |
 | :--- | ---: | ---: | ---: |
@@ -405,6 +447,9 @@ Deductive elimination dominates soft hints whenever the decisive facts are known
 ### Appendix F: Original paper results
 
 Human participants in three HiddenBench tasks display a similar gap: 13% right before discussion, 39% after and 60% with all facts. In the original paper, forcing every agent to reveal all facts in round 1 raises GPT-4.1 from 4% to 93% on 18 harder tasks (Gemini 2.5 Flash: 17% to 98%), while a structured exchange-then-decide protocol brings GPT-4.1 to 80%. Larger groups compress discussion gains sharply for GPT-4.1 (+35 pp with three agents vs +1 pp with seven, though evaluated across different task subsets of 7 and 5 tasks).
+
+
+<div id="table-f1"></div>
 
 | Model setting | Before | After | All facts |
 | :--- | ---: | ---: | ---: |
