@@ -1,11 +1,13 @@
 ---
 title: Welcome
-description: PhD student in human-centered AI at Hasso Plattner Institute. Publications, projects and writing.
+description: PhD student at Hasso Plattner Institute researching reliable, controllable multi-agent AI systems that work for humans.
 ---
 
 Hello! 
 
 My name is Leon and I'm a PhD Student at the Human-Centered Transformative AI Lab (HTAIL) at Hasso Plattner Institute under the supervision of [Georg Kaissis](https://www.g-k.ai/). 
+
+My research is on multi-agent AI systems that people can rely on and control, that are researched in the open, and that work for humans.
 
 Previously, I completed my MSc in Computational Science at [Università della Svizzera italiana](https://www.usi.ch/en) and MSc in Computer Science and Applied Mathematics at [Sorbonne University](https://www.sorbonne-universite.fr/).
 
