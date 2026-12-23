@@ -2,7 +2,7 @@
 title: "Verifiable Information Flow for Multi Agent Collaboration"
 date: 2026-12-21
 draft: false
-description: ""
+description: "Verifying Information Flow in Multi Agent LLM Systems lets us locate individual and collective model behavior. We propose two approaches forward to optimize multi agent collaboration architectures with multi-hop benchmarks and verifiable information flow"
 tags:
   - multi-agent
   - benchmarks
