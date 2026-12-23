@@ -58,7 +58,7 @@ Analogous to Partial Information Decomposition,<span class="cite">[^williams2010
 
 ### 2.2 Information Flow Verification
 
-To determine if enough information through message exchange arrived at an individual agent, we build Plumb, an information verifier built with Lean4. The information verification is conducted in 4 steps to first label which message was transmitted, trace the message exchange over multiple rounds, verify if enough information arrived and compare with the final vote. The four steps are displayed in <a href="#figure-1" data-no-popover="true">Figure 1</a> and in the following each step is explained in detail.
+To determine if enough information through message exchange arrived at an individual agent, we build Plumb, an information verifier built with Lean4. The information verification is conducted in 4 steps displayed in <a href="#figure-1" data-no-popover="true">Figure 1</a> and explained in the following:
 
 **Step 1: Labelling.** A separate labeller model (GPT-6 Luna) reads every message on its own. For each hidden fact the model marks whether the message **states** it, only implies it as a **conclusion** or does **not state** it. 
 
